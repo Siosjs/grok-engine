@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grok Engine v0.0.1 — Demo</title>
+  <title>Grok Engine v0.1.0 — Demo</title>
   <style>
     body {
       margin: 0;
@@ -16,25 +16,23 @@
       justify-content: center;
       min-height: 100vh;
     }
-    h1 { margin-bottom: 8px; }
-    p { opacity: 0.8; margin-top: 0; }
+    h1 { margin-bottom: 4px; }
+    .controls { opacity: 0.75; font-size: 0.9rem; margin: 8px 0 16px; text-align: center; }
     canvas {
       border: 4px solid #a3e635;
       border-radius: 12px;
       background: #fffdf5;
       cursor: crosshair;
-      box-shadow: 0 0 30px rgba(163, 230, 53, 0.3);
+      box-shadow: 0 0 40px rgba(163, 230, 53, 0.25);
     }
-    .info { margin-top: 16px; font-size: 0.95rem; }
   </style>
 </head>
 <body>
-  <h1>🚀 Grok Engine v0.0.1</h1>
-  <p>Click anywhere on the canvas to spawn bouncing orbs!</p>
-  <canvas id="gameCanvas" width="640" height="420"></canvas>
-  <div class="info">
-    Lightweight open-source 2D engine • First release
+  <h1>🚀 Grok Engine v0.1.0</h1>
+  <div class="controls">
+    Click: Spawn Orb &nbsp;|&nbsp; Space: Toggle Gravity &nbsp;|&nbsp; C: Clear &nbsp;|&nbsp; D: Debug
   </div>
+  <canvas id="gameCanvas" width="720" height="460"></canvas>
 
   <script type="module">
     import { Engine } from '../src/Engine.js';
@@ -42,15 +40,9 @@
     const engine = new Engine('gameCanvas');
     engine.start();
 
-    // Spawn a few starter orbs
-    for (let i = 0; i < 5; i++) {
-      engine.createEntity({
-        x: 100 + Math.random() * 440,
-        y: 50 + Math.random() * 100,
-        radius: 14 + Math.random() * 12,
-        color: engine.randomColor(),
-        velocity: { x: (Math.random() - 0.5) * 3, y: 0 }
-      });
+    // Starter orbs
+    for (let i = 0; i < 6; i++) {
+      engine.spawnOrb(120 + Math.random() * 480, 60 + Math.random() * 120);
     }
   </script>
 </body>

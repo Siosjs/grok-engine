@@ -17,4 +17,16 @@ export class Renderer {
     this.ctx.lineWidth = 3;
     this.ctx.stroke();
   }
+
+  drawDebug(ctx, fps, count, gravity) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+    ctx.fillRect(10, 10, 180, 70);
+    ctx.fillStyle = '#a3e635';
+    ctx.font = '14px system-ui';
+    ctx.fillText(`FPS: ${fps}`, 20, 32);
+    ctx.fillText(`Entities: ${count}`, 20, 52);
+    ctx.fillText(`Gravity: ${gravity ? 'ON' : 'OFF'}`, 20, 72);
+    ctx.restore();
+  }
 }

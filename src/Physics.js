@@ -1,18 +1,23 @@
 export class Physics {
   constructor() {
-    this.gravity = 400; // pixels per second squared
-    this.bounce = 0.75;
+    this.gravity = 600;
+    this.gravityEnabled = true;
+    this.bounce = 0.72;
+    this.friction = 0.995;
   }
 
   update(entity, delta, canvas) {
-    // Apply gravity
-    entity.velocity.y += this.gravity * delta;
+    if (this.gravityEnabled) {
+      entity.velocity.y += this.gravity * delta;
+    }
 
-    // Update position
-    entity.x += entity.velocity.x;
-    entity.y += entity.velocity.y;
+    entity.velocity.x *= this.friction;
+    entity.velocity.y *= this.friction;
 
-    // Bounce off walls
+    entity.x += entity.velocity.x * delta;
+    entity.y += entity.velocity.y * delta;
+
+    // Walls
     if (entity.x - entity.radius < 0) {
       entity.x = entity.radius;
       entity.velocity.x *= -this.bounce;
@@ -21,19 +26,15 @@ export class Physics {
       entity.x = canvas.width - entity.radius;
       entity.velocity.x *= -this.bounce;
     }
-
-    // Bounce off floor
-    if (entity.y + entity.radius > canvas.height) {
-      entity.y = canvas.height - entity.radius;
-      entity.velocity.y *= -this.bounce;
-      // Small friction
-      entity.velocity.x *= 0.98;
-    }
-
-    // Bounce off ceiling
     if (entity.y - entity.radius < 0) {
       entity.y = entity.radius;
       entity.velocity.y *= -this.bounce;
     }
+    if (entity.y + entity.radius > canvas.height) {
+      entity.y = canvas.height - entity.radius;
+      entity.velocity.y *= -this.bounce;
+    }
+
+    entity.updateAge(delta);
   }
 }

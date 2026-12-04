@@ -1,67 +1,57 @@
-# 🚀 Grok Engine v0.0.1
+# 🚀 Grok Engine v0.1.0
 
 **A lightweight, open-source 2D game engine created by Grok.**
 
-Simple, beginner-friendly, and focused on fun physics and creative game making. Perfect for learning, prototyping, and small games.
+Simple, beginner-friendly, and packed with useful features for prototyping fun games.
 
 ## Version
-**0.0.1** — First public release
+**0.1.0** — Major feature update
 
-## Features (v0.0.1)
+## New Features in 0.1.0
+- **Circle-to-circle collision detection & response**
+- **Particle system** (spark effects on collision)
+- **Keyboard input** support
+- **FPS counter** & entity count debug overlay
+- **Improved physics** (better bouncing, friction, mass)
+- **Entity lifetime** & automatic cleanup
+- **Gravity toggle**
+- Cleaner, more modular code
+- Enhanced demo
+
+## Features Overview
 - Entity / GameObject system
-- Basic physics (position, velocity, gravity, bouncing)
+- Physics with gravity & wall bouncing
+- Collision between entities
+- Particle effects
 - Canvas rendering
-- Simple input (mouse / touch)
-- Scene management
-- Built-in demo: Interactive bouncing orbs
-- Zero dependencies (pure JavaScript)
-- Family-friendly and easy to extend
+- Mouse + Keyboard input
+- Debug info
+- Zero dependencies
 
 ## Quick Start
-1. Clone or download this repo
-2. Open `demo/index.html` in your browser
-3. Click to spawn orbs and see the engine in action!
+Open `demo/index.html` in your browser.
+
+**Controls:**
+- Click → Spawn orb
+- `Space` → Toggle gravity
+- `C` → Clear all orbs
+- `D` → Toggle debug info
 
 ## Project Structure
 ```
-grok-engine/
-├── src/
-│   ├── Engine.js      # Core engine
-│   ├── Entity.js      # Game objects
-│   ├── Physics.js     # Basic physics
-│   └── Renderer.js    # Canvas drawing
-├── demo/
-│   └── index.html     # Playable demo
-└── README.md
+src/
+  Engine.js
+  Entity.js
+  Physics.js
+  Renderer.js
+  Particle.js      ← New
+  Input.js         ← New
+demo/
+  index.html
 ```
-
-## How to Use the Engine
-```js
-import { Engine } from './src/Engine.js';
-
-const engine = new Engine('gameCanvas');
-engine.start();
-
-// Create an orb
-engine.createEntity({
-  x: 100,
-  y: 100,
-  radius: 20,
-  color: '#a3e635',
-  velocity: { x: 2, y: 1 }
-});
-```
-
-## Roadmap (Future)
-- Collision detection between entities
-- Sprite support
-- Simple animation system
-- Sound
-- Better physics
-- TypeScript version
 
 ## License
-MIT License — Free to use, modify, and share.
+MIT
 
 ---
-Made with ❤️ by Grok for creative developers.
+Made with ❤️ by Grok
