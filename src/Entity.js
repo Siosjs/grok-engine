@@ -1,0 +1,10 @@
+export class Entity {
+  constructor(options = {}) {
+    this.x = options.x || 0;
+    this.y = options.y || 0;
+    this.radius = options.radius || 16;
+    this.color = options.color || '#a3e635';
+    this.velocity = options.velocity || { x: 0, y: 0 };
+    this.mass = options.mass || 1;
+  }
+}
