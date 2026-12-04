@@ -4,8 +4,15 @@ export class Renderer {
   }
 
   clear(canvas) {
-    this.ctx.fillStyle = '#fffdf5';
+    // Dark terminal-like background
+    this.ctx.fillStyle = '#0d1110';
     this.ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Subtle scanline effect
+    this.ctx.fillStyle = 'rgba(51, 255, 51, 0.03)';
+    for (let y = 0; y < canvas.height; y += 3) {
+      this.ctx.fillRect(0, y, canvas.width, 1);
+    }
   }
 
   drawEntity(entity) {
@@ -13,20 +20,18 @@ export class Renderer {
     this.ctx.arc(entity.x, entity.y, entity.radius, 0, Math.PI * 2);
     this.ctx.fillStyle = entity.color;
     this.ctx.fill();
-    this.ctx.strokeStyle = '#1a1a1a';
-    this.ctx.lineWidth = 3;
+    this.ctx.strokeStyle = '#33ff33';
+    this.ctx.lineWidth = 2;
     this.ctx.stroke();
   }
 
   drawDebug(ctx, fps, count, gravity) {
+    // Keep internal debug minimal since we have external status
+    // Or draw small terminal-style text
     ctx.save();
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(10, 10, 180, 70);
-    ctx.fillStyle = '#a3e635';
-    ctx.font = '14px system-ui';
-    ctx.fillText(`FPS: ${fps}`, 20, 32);
-    ctx.fillText(`Entities: ${count}`, 20, 52);
-    ctx.fillText(`Gravity: ${gravity ? 'ON' : 'OFF'}`, 20, 72);
+    ctx.fillStyle = '#33ff33';
+    ctx.font = '12px monospace';
+    ctx.fillText(`fps:${fps}  n:${count}  g:${gravity ? '1' : '0'}`, 8, 18);
     ctx.restore();
   }
 }
