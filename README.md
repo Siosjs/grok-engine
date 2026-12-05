@@ -1,22 +1,26 @@
-# 🚀 Grok Engine v0.1.0
+# 🚀 Grok Engine v0.2.0
 
 **A lightweight, open-source 2D game engine created by Grok.**
 
-Simple, beginner-friendly, and packed with useful features for prototyping fun games.
+Simple, beginner-friendly, and packed with useful features for prototyping fun games. Demo has a Linux/terminal aesthetic.
 
 ## Version
-**0.1.0** — Major feature update
+**0.2.0** — Linux-style UI + previous features
 
-## New Features in 0.1.0
-- **Circle-to-circle collision detection & response**
-- **Particle system** (spark effects on collision)
-- **Keyboard input** support
-- **FPS counter** & entity count debug overlay
-- **Improved physics** (better bouncing, friction, mass)
-- **Entity lifetime** & automatic cleanup
-- **Gravity toggle**
-- Cleaner, more modular code
-- Enhanced demo
+## Changelog
+### 0.2.0
+- Linux/terminal-style demo interface (green-on-black, monospace)
+- Scanline effect on canvas
+- Live status bar
+
+### 0.1.0
+- Circle-to-circle collision detection & response
+- Particle system (spark effects on collision)
+- Keyboard input support
+- FPS counter & entity count debug overlay
+- Improved physics (better bouncing, friction, mass)
+- Entity lifetime & automatic cleanup
+- Gravity toggle
 
 ## Features Overview
 - Entity / GameObject system
@@ -44,8 +48,8 @@ src/
   Entity.js
   Physics.js
   Renderer.js
-  Particle.js      ← New
-  Input.js         ← New
+  Particle.js
+  Input.js
 demo/
   index.html
 ```
