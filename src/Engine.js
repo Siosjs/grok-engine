@@ -1,3 +1,8 @@
+/*
+ * This project, as you can see, was created by AI and of course is controlled by humans.
+ * made with idea of lympuss
+ */
+
 import { Entity } from './Entity.js';
 import { Physics } from './Physics.js';
 import { Renderer } from './Renderer.js';

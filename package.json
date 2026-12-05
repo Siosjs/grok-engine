@@ -1,7 +1,7 @@
 {
   "name": "grok-engine",
   "version": "0.3.0",
-  "description": "Lightweight open-source 2D game engine by Grok — Scene, Camera, Events, Time control, Tags, Particles, Collisions",
+  "description": "Lightweight open-source 2D game engine by Grok — Scene, Camera, Events, Time control, Tags, Particles, Collisions. This project, as you can see, was created by AI and of course is controlled by humans. made with idea of lympuss",
   "main": "src/Engine.js",
   "type": "module",
   "scripts": {

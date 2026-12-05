@@ -1,3 +1,8 @@
+/*
+ * This project, as you can see, was created by AI and of course is controlled by humans.
+ * made with idea of lympuss
+ */
+
 export class Time {
   constructor() {
     this.scale = 1;
