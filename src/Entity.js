@@ -6,9 +6,20 @@ export class Entity {
     this.color = options.color || '#a3e635';
     this.velocity = options.velocity || { x: 0, y: 0 };
     this.mass = options.mass || 1;
+    this.tag = options.tag || 'default';
     this.dead = false;
     this.lifetime = options.lifetime || Infinity;
     this.age = 0;
+    this.components = {};
+  }
+
+  addComponent(name, component) {
+    this.components[name] = component;
+    return this;
+  }
+
+  getComponent(name) {
+    return this.components[name];
   }
 
   updateAge(delta) {

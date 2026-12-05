@@ -4,11 +4,9 @@ export class Renderer {
   }
 
   clear(canvas) {
-    // Dark terminal-like background
     this.ctx.fillStyle = '#0d1110';
     this.ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Subtle scanline effect
     this.ctx.fillStyle = 'rgba(51, 255, 51, 0.03)';
     for (let y = 0; y < canvas.height; y += 3) {
       this.ctx.fillRect(0, y, canvas.width, 1);
@@ -25,13 +23,25 @@ export class Renderer {
     this.ctx.stroke();
   }
 
-  drawDebug(ctx, fps, count, gravity) {
-    // Keep internal debug minimal since we have external status
-    // Or draw small terminal-style text
+  drawDebug(ctx, fps, count, gravity, time) {
     ctx.save();
     ctx.fillStyle = '#33ff33';
     ctx.font = '12px monospace';
-    ctx.fillText(`fps:${fps}  n:${count}  g:${gravity ? '1' : '0'}`, 8, 18);
+    const pause = time.paused ? ' PAUSED' : '';
+    ctx.fillText(`fps:${fps}  n:${count}  g:${gravity ? '1' : '0'}  t:${time.scale.toFixed(2)}x${pause}`, 8, 18);
     ctx.restore();
+  }
+
+  drawLine(x1, y1, x2, y2, color = '#33ff33') {
+    this.ctx.strokeStyle = color;
+    this.ctx.beginPath();
+    this.ctx.moveTo(x1, y1);
+    this.ctx.lineTo(x2, y2);
+    this.ctx.stroke();
+  }
+
+  drawRect(x, y, w, h, color = '#33ff33') {
+    this.ctx.strokeStyle = color;
+    this.ctx.strokeRect(x, y, w, h);
   }
 }

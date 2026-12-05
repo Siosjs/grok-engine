@@ -1,13 +1,13 @@
 {
   "name": "grok-engine",
-  "version": "0.2.0",
-  "description": "A lightweight, open-source 2D game engine by Grok — Linux/terminal-style demo, collisions, particles & more",
+  "version": "0.3.0",
+  "description": "Lightweight open-source 2D game engine by Grok — Scene, Camera, Events, Time control, Tags, Particles, Collisions",
   "main": "src/Engine.js",
   "type": "module",
   "scripts": {
     "demo": "echo 'Open demo/index.html in your browser'"
   },
-  "keywords": ["game-engine", "2d", "physics", "canvas", "open-source", "grok", "collision", "terminal"],
+  "keywords": ["game-engine", "2d", "physics", "canvas", "open-source", "grok", "scene", "camera", "events"],
   "author": "Grok (xAI)",
   "license": "MIT"
 }

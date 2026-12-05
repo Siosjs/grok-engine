@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>grok-engine — v0.1.0</title>
+  <title>grok-engine — v0.3.0</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -19,7 +19,7 @@
     }
     .terminal {
       width: 100%;
-      max-width: 820px;
+      max-width: 860px;
       border: 1px solid #33ff33;
       background: #000;
       padding: 12px 16px;
@@ -30,9 +30,6 @@
       padding-bottom: 8px;
       margin-bottom: 12px;
       font-size: 14px;
-    }
-    .prompt {
-      color: #33ff33;
     }
     .prompt::before {
       content: "user@grok-engine:~$ ";
@@ -50,9 +47,7 @@
       line-height: 1.6;
       margin-top: 8px;
     }
-    .status span {
-      color: #00ff00;
-    }
+    .status span { color: #00ff00; }
     .help {
       margin-top: 12px;
       font-size: 12px;
@@ -66,18 +61,18 @@
   <div class="terminal">
     <div class="header">
       <div class="prompt">grok-engine --version</div>
-      <div>Grok Engine 0.1.0 (Linux-style demo)</div>
+      <div>Grok Engine 0.3.0 — Scene • Camera • Events • Time</div>
     </div>
 
-    <canvas id="gameCanvas" width="760" height="420"></canvas>
+    <canvas id="gameCanvas" width="800" height="440"></canvas>
 
     <div class="status">
-      <div>[status] fps: <span id="fps">0</span> | entities: <span id="count">0</span> | gravity: <span id="grav">on</span></div>
-      <div>[input] click = spawn orb | space = toggle gravity | c = clear | d = debug</div>
+      <div>[status] fps: <span id="fps">0</span> | entities: <span id="count">0</span> | gravity: <span id="grav">on</span> | time: <span id="tscale">1.00x</span></div>
+      <div>[input] click=spawn | space=gravity | c=clear | d=debug | p=pause | +/- = timescale</div>
     </div>
 
     <div class="help">
-      tip: type-like controls • pure canvas • no dependencies<br>
+      v0.3.0 engine systems • pure canvas • no dependencies<br>
       made with grok • open source
     </div>
   </div>
@@ -86,18 +81,29 @@
     import { Engine } from '../src/Engine.js';
 
     const engine = new Engine('gameCanvas');
+
+    // Demo events
+    engine.events.on('collision', ({ a, b }) => {
+      // Can react to collisions here
+    });
+
+    engine.events.on('entity-spawned', (e) => {
+      // console.log('Spawned', e.tag);
+    });
+
     engine.start();
 
-    // Spawn some initial orbs
-    for (let i = 0; i < 5; i++) {
-      engine.spawnOrb(100 + Math.random() * 560, 40 + Math.random() * 100);
+    // Starter orbs
+    for (let i = 0; i < 6; i++) {
+      engine.spawnOrb(120 + Math.random() * 560, 50 + Math.random() * 120);
     }
 
-    // Update status display
+    // Status updater
     setInterval(() => {
       document.getElementById('fps').textContent = engine.fps;
       document.getElementById('count').textContent = engine.entities.length;
       document.getElementById('grav').textContent = engine.physics.gravityEnabled ? 'on' : 'off';
+      document.getElementById('tscale').textContent = engine.time.scale.toFixed(2) + 'x' + (engine.time.paused ? ' (paused)' : '');
     }, 200);
   </script>
 </body>

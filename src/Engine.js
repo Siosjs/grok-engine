@@ -3,6 +3,10 @@ import { Physics } from './Physics.js';
 import { Renderer } from './Renderer.js';
 import { ParticleSystem } from './Particle.js';
 import { Input } from './Input.js';
+import { Scene } from './Scene.js';
+import { Camera } from './Camera.js';
+import { EventEmitter } from './Events.js';
+import { Time } from './Time.js';
 
 export class Engine {
   constructor(canvasId) {
@@ -14,6 +18,12 @@ export class Engine {
     this.renderer = new Renderer(this.ctx);
     this.particles = new ParticleSystem();
     this.input = new Input();
+    this.camera = new Camera();
+    this.events = new EventEmitter();
+    this.time = new Time();
+    this.scenes = new Map();
+    this.currentScene = null;
+
     this.lastTime = 0;
     this.fps = 0;
     this.frameCount = 0;
@@ -29,16 +39,34 @@ export class Engine {
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       this.spawnOrb(x, y);
+      this.events.emit('click', { x, y });
     });
 
     window.addEventListener('keydown', (e) => {
       if (e.code === 'Space') {
         e.preventDefault();
         this.physics.gravityEnabled = !this.physics.gravityEnabled;
+        this.events.emit('gravity-toggle', this.physics.gravityEnabled);
       }
       if (e.code === 'KeyC') this.clearEntities();
       if (e.code === 'KeyD') this.debug = !this.debug;
+      if (e.code === 'KeyP') this.time.togglePause();
+      if (e.code === 'Equal' || e.code === 'NumpadAdd') this.time.setScale(this.time.scale + 0.25);
+      if (e.code === 'Minus' || e.code === 'NumpadSubtract') this.time.setScale(Math.max(0, this.time.scale - 0.25));
     });
+  }
+
+  createScene(name) {
+    const scene = new Scene(name);
+    this.scenes.set(name, scene);
+    return scene;
+  }
+
+  loadScene(name) {
+    if (this.currentScene) this.currentScene.active = false;
+    this.currentScene = this.scenes.get(name);
+    if (this.currentScene) this.currentScene.active = true;
+    this.events.emit('scene-loaded', name);
   }
 
   randomColor() {
@@ -47,24 +75,33 @@ export class Engine {
   }
 
   spawnOrb(x, y) {
-    return this.createEntity({
-      x,
-      y,
+    const entity = this.createEntity({
+      x, y,
       radius: 10 + Math.random() * 18,
       color: this.randomColor(),
       velocity: { x: (Math.random() - 0.5) * 180, y: (Math.random() - 0.5) * 180 },
-      mass: 0.5 + Math.random() * 1.5
+      mass: 0.5 + Math.random() * 1.5,
+      tag: 'orb'
     });
+    this.events.emit('entity-spawned', entity);
+    return entity;
   }
 
   createEntity(options) {
     const entity = new Entity(options);
     this.entities.push(entity);
+    if (this.currentScene) this.currentScene.add(entity);
     return entity;
+  }
+
+  getEntitiesByTag(tag) {
+    return this.entities.filter(e => e.tag === tag);
   }
 
   clearEntities() {
     this.entities = [];
+    if (this.currentScene) this.currentScene.clear();
+    this.events.emit('cleared');
   }
 
   start() {
@@ -72,22 +109,21 @@ export class Engine {
     this.loop(0);
   }
 
-  stop() {
-    this.running = false;
-  }
+  stop() { this.running = false; }
 
   loop(timestamp) {
     if (!this.running) return;
 
-    const delta = Math.min((timestamp - this.lastTime) / 1000, 0.05);
+    const rawDelta = Math.min((timestamp - this.lastTime) / 1000, 0.05);
     this.lastTime = timestamp;
+    const delta = this.time.getDelta(rawDelta);
+    this.time.elapsed += delta;
 
     this.update(delta);
     this.render();
 
-    // FPS
     this.frameCount++;
-    this.fpsTimer += delta;
+    this.fpsTimer += rawDelta;
     if (this.fpsTimer >= 0.5) {
       this.fps = Math.round(this.frameCount / this.fpsTimer);
       this.frameCount = 0;
@@ -98,18 +134,14 @@ export class Engine {
   }
 
   update(delta) {
-    // Update entities
+    this.camera.update(this.canvas);
+
     this.entities.forEach(entity => {
       this.physics.update(entity, delta, this.canvas);
     });
 
-    // Collisions
     this.checkCollisions();
-
-    // Particles
     this.particles.update(delta);
-
-    // Cleanup dead entities
     this.entities = this.entities.filter(e => !e.dead);
   }
 
@@ -124,7 +156,6 @@ export class Engine {
         const minDist = a.radius + b.radius;
 
         if (dist < minDist && dist > 0) {
-          // Collision response
           const overlap = minDist - dist;
           const nx = dx / dist;
           const ny = dy / dist;
@@ -134,7 +165,6 @@ export class Engine {
           b.x += nx * overlap * 0.5;
           b.y += ny * overlap * 0.5;
 
-          // Velocity exchange (simplified)
           const relVx = b.velocity.x - a.velocity.x;
           const relVy = b.velocity.y - a.velocity.y;
           const speed = relVx * nx + relVy * ny;
@@ -147,8 +177,8 @@ export class Engine {
             b.velocity.y -= impulse * a.mass * ny * 0.8;
           }
 
-          // Particles
           this.particles.spawn(a.x + nx * a.radius, a.y + ny * a.radius, a.color, 6);
+          this.events.emit('collision', { a, b });
         }
       }
     }
@@ -156,11 +186,13 @@ export class Engine {
 
   render() {
     this.renderer.clear(this.canvas);
+    this.camera.apply(this.ctx);
     this.entities.forEach(entity => this.renderer.drawEntity(entity));
     this.particles.render(this.ctx);
+    this.camera.reset(this.ctx);
 
     if (this.debug) {
-      this.renderer.drawDebug(this.ctx, this.fps, this.entities.length, this.physics.gravityEnabled);
+      this.renderer.drawDebug(this.ctx, this.fps, this.entities.length, this.physics.gravityEnabled, this.time);
     }
   }
 }

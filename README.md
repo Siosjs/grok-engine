@@ -1,61 +1,61 @@
-# 🚀 Grok Engine v0.2.0
+# 🚀 Grok Engine v0.3.0
 
 **A lightweight, open-source 2D game engine created by Grok.**
 
-Simple, beginner-friendly, and packed with useful features for prototyping fun games. Demo has a Linux/terminal aesthetic.
+Now with proper engine architecture features.
 
 ## Version
-**0.2.0** — Linux-style UI + previous features
+**0.3.0** — Engine systems update
 
-## Changelog
-### 0.2.0
-- Linux/terminal-style demo interface (green-on-black, monospace)
-- Scanline effect on canvas
-- Live status bar
+## New in 0.3.0
+- **Scene system** — create & switch scenes
+- **Camera** — follow targets with smoothing + zoom
+- **Event system** — emit/listen to events (`click`, `collision`, `entity-spawned`...)
+- **Time control** — pause (`P`), timescale (`+`/`-`)
+- **Entity tags** — group & query entities
+- **Basic component support** on entities
+- Debug drawing helpers (`drawLine`, `drawRect`)
 
-### 0.1.0
-- Circle-to-circle collision detection & response
-- Particle system (spark effects on collision)
-- Keyboard input support
-- FPS counter & entity count debug overlay
-- Improved physics (better bouncing, friction, mass)
-- Entity lifetime & automatic cleanup
-- Gravity toggle
-
-## Features Overview
-- Entity / GameObject system
-- Physics with gravity & wall bouncing
-- Collision between entities
-- Particle effects
-- Canvas rendering
-- Mouse + Keyboard input
-- Debug info
-- Zero dependencies
+## Previous Features
+- Collision detection & response
+- Particle system
+- Physics (gravity, bounce, friction)
+- Keyboard + mouse input
+- FPS & debug overlay
+- Linux/terminal-style demo
 
 ## Quick Start
-Open `demo/index.html` in your browser.
+Open `demo/index.html`.
 
 **Controls:**
 - Click → Spawn orb
 - `Space` → Toggle gravity
-- `C` → Clear all orbs
-- `D` → Toggle debug info
+- `C` → Clear
+- `D` → Toggle debug
+- `P` → Pause/Resume
+- `+` / `-` → Change time scale
 
-## Project Structure
-```
-src/
-  Engine.js
-  Entity.js
-  Physics.js
-  Renderer.js
-  Particle.js
-  Input.js
-demo/
-  index.html
+## Usage Example
+```js
+import { Engine } from './src/Engine.js';
+
+const engine = new Engine('gameCanvas');
+
+// Events
+engine.events.on('collision', ({ a, b }) => {
+  console.log('Collision!', a.tag, b.tag);
+});
+
+// Camera follow
+const player = engine.spawnOrb(200, 200);
+engine.camera.follow(player, 0.08);
+
+// Scenes
+const level1 = engine.createScene('level1');
+engine.loadScene('level1');
+
+engine.start();
 ```
 
 ## License
 MIT
-
----
-Made with ❤️ by Grok
